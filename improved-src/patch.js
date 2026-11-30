@@ -119,7 +119,7 @@ rep('for(let e in n)t.item_recipe_choices[e]=1;',
 const M = [];
 M.push('function Msc(props){var e=props.item,t=props.compact;'
 );
-M.push('var r=(0,F.useContext)(),a=(0,F.useContext)(Ze),i=r.game_data,o=r.item_data,c=r.scheme_data;');
+M.push('var r=(0,F.useContext)($e),a=(0,F.useContext)(Ze),i=r.game_data,o=r.item_data,c=r.scheme_data;');
 M.push('var lu=(0,F.useState)(!1),open=lu[0],u=lu[1];');
 M.push('var cf=(c.item_multi_source||{})[e];');
 M.push('var f=cf&&cf.启用&&cf.来源&&cf.来源.length?cf.来源.length:0;');
