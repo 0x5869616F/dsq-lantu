@@ -132,15 +132,21 @@ M.push('var mo=cf&&cf.启用?(0,I.jsxs)('+Q+'div'+Q+',{className:'+Q+'my-2'+Q+',
 M.push('var srs=(cf&&cf.来源||[]).map(function(src,k){var ri=o[e][src.choice],rd=ri!==void 0?i.recipe_data[ri]:null;');
 M.push('if(!rd)return null;');
 M.push('return(0,I.jsxs)('+Q+'tr'+Q+',{children:[(0,I.jsx)('+Q+'td'+Q+',{children:k+1}),cf.模式!='+Q+'priority'+Q+'?(0,I.jsx)('+Q+'td'+Q+',{children:(0,I.jsx)('+Q+'input'+Q+',{type:'+Q+'number'+Q+',className:'+Q+'form-control form-control-sm'+Q+',style:{width:88},min:0,step:'+Q+'any'+Q+',value:src.权重==null?1:src.权重,onChange:function(x){w(function(b){b.item_multi_source[e].来源[k].权重=Number(x.target.value);return b})}})}):(0,I.jsx)('+Q+'td'+Q+',{}),(0,I.jsx)('+Q+'td'+Q+',{children:(0,I.jsx)(ft,{recipe:rd,compact:t})}),(0,I.jsxs)('+Q+'td'+Q+',{children:[(0,I.jsx)('+Q+'button'+Q+',{className:'+Q+'btn btn-sm btn-outline-secondary me-1'+Q+',disabled:k==0,onClick:function(){w(function(b){var d2=b.item_multi_source[e].来源;d2.splice(k,1),d2.splice(k-1,0,src);return b})},children:'+Q+'↑'+Q+'}),(0,I.jsx)('+Q+'button'+Q+',{className:'+Q+'btn btn-sm btn-outline-secondary me-1'+Q+',disabled:k==cf.来源.length-1,onClick:function(){w(function(b){var d2=b.item_multi_source[e].来源;d2.splice(k,1),d2.splice(k+1,0,src);return b})},children:'+Q+'↓'+Q+'}),(0,I.jsx)('+Q+'button'+Q+',{className:'+Q+'btn btn-sm btn-outline-danger'+Q+',onClick:function(){w(function(b){b.item_multi_source[e].来源.splice(k,1);return b})},children:'+Q+'移除'+Q+'})]})]},k)});');
-M.push('});');
-M.push('var adr=(0.I.jsx)('+Q+'tr'+Q+',{children:(0.I.jsxs)('+Q+'td'+Q+',{colSpan:4,children:[(0.I.jsx)('+Q+'select'+Q+',{className:'+Q+'form-select form-select-sm d-inline-block'+Q+',style:{width:260},value:'+Q+''+Q+',onChange:function(x){var v2=Number(x.target.value);if(!v2)return;w(function(b){b.item_multi_source[e].来源.push({choice:v2,权重:1});return b})},children:[(0,I.jsx)('+Q+'option'+Q+',{value:'+Q+''+Q+',children:'+Q+'＋ 添加生产方式…'+Q+'})].concat(o[e].map(function(ri,si){return si>0?(0,I.jsx)('+Q+'option'+Q+',{value:si,children:'+Q+'[方案'+Q+'+si+'+Q+'] '+Q+'+i.recipe_data[ri].Name},si):null}))]})]})});');
-M.push('var tb=cf&&cf.启用?(0.I.jsx)('+Q+'table'+Q+',{className:'+Q+'table table-sm'+Q+',children:(0.I.jsxs)('+Q+'tbody'+Q+',{children:[(0.I.jsxs)('+Q+'tr'+Q+',{children:[(0.I.jsx)('+Q+'th'+Q+',{children:'+Q+'顺序'+Q+'}),cf.模式!='+Q+'priority'+Q+'&&(0,I.jsx)('+Q+'th'+Q+',{children:'+Q+'权重'+Q+'}),(0.I.jsx)('+Q+'th'+Q+',{children:'+Q+'生产方式(配方)'+Q+'}),(0.I.jsx)('+Q+'th'+Q+',{children:'+Q+'操作'+Q+'})]})].concat(srs).concat([adr])})}):null;');
+M.push('var adr=(0,I.jsx)('+Q+'tr'+Q+',{children:(0,I.jsxs)('+Q+'td'+Q+',{colSpan:4,children:[(0,I.jsx)('+Q+'select'+Q+',{className:'+Q+'form-select form-select-sm d-inline-block'+Q+',style:{width:260},value:'+Q+''+Q+',onChange:function(x){var v2=Number(x.target.value);if(!v2)return;w(function(b){b.item_multi_source[e].来源.push({choice:v2,权重:1});return b})},children:[(0,I.jsx)('+Q+'option'+Q+',{value:'+Q+''+Q+',children:'+Q+'＋ 添加生产方式…'+Q+'})].concat(o[e].map(function(ri,si){return si>0?(0,I.jsx)('+Q+'option'+Q+',{value:si,children:'+Q+'[方案'+Q+'+si+'+Q+'] '+Q+'+i.recipe_data[ri].Name},si):null}))})]})});');
+M.push('var tb=cf&&cf.启用?(0,I.jsx)('+Q+'table'+Q+',{className:'+Q+'table table-sm'+Q+',children:(0,I.jsxs)('+Q+'tbody'+Q+',{children:[(0,I.jsxs)('+Q+'tr'+Q+',{children:[(0,I.jsx)('+Q+'th'+Q+',{children:'+Q+'顺序'+Q+'}),cf.模式!='+Q+'priority'+Q+'&&(0,I.jsx)('+Q+'th'+Q+',{children:'+Q+'权重'+Q+'}),(0,I.jsx)('+Q+'th'+Q+',{children:'+Q+'生产方式(配方)'+Q+'}),(0,I.jsx)('+Q+'th'+Q+',{children:'+Q+'操作'+Q+'})]})].concat(srs).concat([adr])})}):null;');
 M.push('var tip=cf&&cf.启用?(0,I.jsx)('+Q+'small'+Q+',{className:'+Q+'text-muted d-block mt-1'+Q+',children:'+Q+'说明：链内副产物始终优先抵扣需求；优先级模式下按顺序先用前面的来源，不足才用后面的来源(如:气态巨行星采集放最后)。'+Q+'}):null;');
 M.push('var panel=open?[');
 M.push('(0,I.jsx)('+Q+'div'+Q+',{className:'+Q+'position-fixed top-0 start-0 w-100 h-100'+Q+',style:{zIndex:1990,background:'+Q+'rgba(0,0,0,.35)'+Q+'},onClick:function(){u(!1)}}),');
-M.push('(0.I.jsx)('+Q+'div'+Q+',{className:'+Q+'position-fixed top-50 start-50 translate-middle bg-white border rounded p-3 shadow'+Q+',style:{zIndex:2000,minWidth:560,maxWidth:760,maxHeight:460,overflowY:'+Q+'auto'+Q+'},children:[hdr,en,mo,tb,tip]})]:null;');
-M.push('return(0.I.jsxs)(I.Fragment,{children:[btn].concat(panel)});');
+M.push('(0,I.jsx)('+Q+'div'+Q+',{className:'+Q+'position-fixed top-50 start-50 translate-middle bg-white border rounded p-3 shadow'+Q+',style:{zIndex:2000,minWidth:560,maxWidth:760,maxHeight:460,overflowY:'+Q+'auto'+Q+'},children:[hdr,en,mo,tb,tip]})]:null;');
+M.push('return(0,I.jsxs)(I.Fragment,{children:[btn].concat(panel)});');
 M.push('}');
+// 关键：把上面拼好的 Msc 组件真正写回 bundle（原脚本缺失这一步，导致 Msc is not defined）
+{
+  const anchor = 'var I=M(),ke={';
+  mustUnique(anchor, 'Msc-inject-point');
+  s = s.replace(anchor, M.join('\n') + '\n' + anchor);
+  console.log('OK  inject: Msc');
+}
 // ---------- 7. UI：表格注入 多源配比 列 ----------
 rep('(0,I.jsx)(`td`,{children:(0,I.jsx)(Gc,{item:n,onChange:p,choice:tt.item_recipe_choices[n],compact:Ke})}),(0,I.jsx)(`td`,{children:(0,I.jsx)(Jc,',
     '(0,I.jsx)(`td`,{children:(0,I.jsx)(Gc,{item:n,onChange:p,choice:tt.item_recipe_choices[n],compact:Ke})}),(0,I.jsx)(`td`,{children:(0,I.jsx)(Msc,{item:n,compact:Ke})}),(0,I.jsx)(`td`,{children:(0,I.jsx)(Jc,',
