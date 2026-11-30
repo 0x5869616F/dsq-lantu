@@ -117,7 +117,7 @@ return l}function Oe(e,t,n,r){return t===`采矿机`?e*=r.mining_speed_multiple*
 function _adjRank(targets,nodes){if(!this.setting||!this.setting.beltSaving)return;var seen=new Set,cnt=0;function visit(nd){if(!nd||seen.has(nd))return;seen.add(nd);for(var i=0;i<nd.children.length;i++)visit(nd.children[i]);nd.adjRank=cnt++}for(var i=0;i<targets.length;i++)visit(targets[i])}
 function _adjCmp(a,b){return a&&a.adjRank!==void 0&&b&&b.adjRank!==void 0?a.adjRank-b.adjRank:a&&a.adjRank!==void 0?-1:b&&b.adjRank!==void 0?1:0}
 function Msc(props){var e=props.item,t=props.compact;
-var r=(0,F.useContext)(),a=(0,F.useContext)(Ze),i=r.game_data,o=r.item_data,c=r.scheme_data;
+var r=(0,F.useContext)($e),a=(0,F.useContext)(Ze),i=r.game_data,o=r.item_data,c=r.scheme_data;
 var lu=(0,F.useState)(!1),open=lu[0],u=lu[1];
 var cf=(c.item_multi_source||{})[e];
 var f=cf&&cf.启用&&cf.来源&&cf.来源.length?cf.来源.length:0;
