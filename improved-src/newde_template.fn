@@ -1,0 +1,74 @@
+function De(e,t,n,r){var i=this.item_graph,a=this.scheme_data,o=this.multi_source_nodes||{},h=this.multi_source_map||{},g={optimize:'cost',opType:'min',constraints:{},variables:{}},P=1e8,meta={};
+var rankInfo={};
+for(var s0 in (a.item_multi_source||{})){var cf0=(a.item_multi_source||{})[s0];
+if(cf0&&cf0.启用&&cf0.来源&&cf0.来源.length){var byR={},N0=cf0.来源.length;
+for(var k0=0;k0<N0;k0++){var ci0=cf0.来源[k0];if(ci0&&typeof ci0=='object')ci0=ci0.choice;
+if(typeof ci0=='number'&&ci0>=1&&ci0<(this.item_data[s0]||[]).length)byR[this.item_data[s0][ci0]]=k0}
+rankInfo[s0]={byR:byR,worst:N0}}}
+var rankOf=function(it,recipeIdx){var ri=rankInfo[it];if(!ri)return 0;return ri.byR[recipeIdx]!==void 0?ri.byR[recipeIdx]:ri.worst};
+var bumpOf=function(it,recipeIdx,rate){var k=rankOf(it,recipeIdx);return k>0?P*k*rate:0};
+for(var s in e){
+g.constraints['i'+s]={min:e[s]};
+var cf=(a.item_multi_source||{})[s],src=o[s];
+if(cf&&cf.启用&&src&&src.length){
+var wts=cf.来源.map(function(x){var w=Number(x&&x.权重);return isFinite(w)&&w>0?w:0}),wsum=wts.reduce(function(x,y){return x+y},0),useRatio=cf.模式!='priority'&&wsum>0;
+for(var k=0;k<src.length;k++){
+var nd=src[k],vn=nd.varName,V={cost:we.call(this,s,nd)};
+meta[vn]={item:s,recipe:nd.recipeIdx,srcK:k};
+for(var x in e)V['i'+x]=0;
+V['i'+s]=1;
+V.cost=Number(V.cost)+a.cost_weight.物品额外成本[s].溢出时处理成本;
+if('副产物'in nd)for(var x in nd.副产物)V['i'+x]=Number(V['i'+x])+nd.副产物[x],V.cost=Number(V.cost)+nd.副产物[x]*a.cost_weight.物品额外成本[x].溢出时处理成本+bumpOf(x,nd.recipeIdx,nd.副产物[x]);
+for(var x in nd.原料){V.cost=Number(V.cost)+nd.原料[x]*r[x].累计成本,x in e&&(V['i'+x]=Number(V['i'+x])-nd.原料[x]);
+for(var nn in r[x].原料){if(nn in e)V['i'+nn]=Number(V['i'+nn])-r[x].原料[nn]*nd.原料[x];
+if('副产物'in i[nn]&&!(nn in e)){var nnR1=this.item_data[nn][a.item_recipe_choices[nn]];
+for(var x2 in i[nn].副产物)V['i'+x2]=Number(V['i'+x2])+i[nn].副产物[x2]*nd.原料[x]*r[x].原料[nn],V.cost=Number(V.cost)+bumpOf(x2,nnR1,i[nn].副产物[x2]*nd.原料[x]*r[x].原料[nn])}}}
+if(!useRatio)V.cost=Number(V.cost)+P*k;
+g.variables[vn]=V}
+if(useRatio)for(var k=0;k<src.length;k++)for(var m=k+1;m<src.length;m++){var cn='r_'+s+'_'+k+'_'+m;
+g.constraints[cn]={equal:0},g.variables[src[k].varName][cn]=wts[m],g.variables[src[m].varName][cn]=-wts[k]}}
+else{
+var V={cost:we.call(this,s)};
+var selfR0=this.item_data[s][a.item_recipe_choices[s]];
+meta[s]={item:s,recipe:selfR0,srcK:-1};
+for(var x in e)V['i'+x]=0;
+V['i'+s]=1;
+V.cost=Number(V.cost)+a.cost_weight.物品额外成本[s].溢出时处理成本;
+if('副产物'in i[s])for(var x in i[s].副产物)V['i'+x]=Number(V['i'+x])+i[s].副产物[x],V.cost=Number(V.cost)+i[s].副产物[x]*a.cost_weight.物品额外成本[x].溢出时处理成本+bumpOf(x,selfR0,i[s].副产物[x]);
+for(var x in i[s].原料){V.cost=Number(V.cost)+i[s].原料[x]*r[x].累计成本,x in e&&(V['i'+x]=Number(V['i'+x])-i[s].原料[x]);
+for(var nn in r[x].原料){if(nn in e)V['i'+nn]=Number(V['i'+nn])-r[x].原料[nn]*i[s].原料[x];
+if('副产物'in i[nn]&&!(nn in e)){var nnR0=this.item_data[nn][a.item_recipe_choices[nn]];
+for(var x2 in i[nn].副产物)V['i'+x2]=Number(V['i'+x2])+i[nn].副产物[x2]*i[s].原料[x]*r[x].原料[nn],V.cost=Number(V.cost)+bumpOf(x2,nnR0,i[nn].副产物[x2]*i[s].原料[x]*r[x].原料[nn])}}}
+g.variables[s]=V}}
+for(var s2 in (a.item_multi_source||{})){
+var cf2=(a.item_multi_source||{})[s2];if(!(cf2&&cf2.启用&&cf2.来源&&cf2.来源.length))continue;
+var wts2=cf2.来源.map(function(x){var w=Number(x&&x.权重);return isFinite(w)&&w>0?w:0}),wsum2=wts2.reduce(function(x,y){return x+y},0);
+if(!(cf2.模式!='priority'&&wsum2>0))continue;
+var Rk=[],members=[];
+for(var k3=0;k3<cf2.来源.length;k3++){var ci3=cf2.来源[k3];if(ci3&&typeof ci3=='object')ci3=ci3.choice;
+var rr=(typeof ci3=='number'&&ci3>=1&&ci3<(this.item_data[s2]||[]).length)?this.item_data[s2][ci3]:-1;
+Rk.push(rr),members.push([])}
+for(var vn2 in g.variables){var mt=meta[vn2],hc=g.variables[vn2]['i'+s2]||0;if(!mt||!hc)continue;
+if(mt.item==s2&&mt.srcK>=0){members[mt.srcK].push([vn2,hc]);continue}
+var kk=Rk.indexOf(mt.recipe);if(kk>=0)members[kk].push([vn2,hc])}
+for(var k4=0;k4<members.length;k4++)for(var m4=k4+1;m4<members.length;m4++){
+if(!members[k4].length||!members[m4].length)continue;
+var cn2='rt_'+s2+'_'+k4+'_'+m4;g.constraints[cn2]={equal:0};
+for(var q4=0;q4<members[k4].length;q4++)g.variables[members[k4][q4][0]][cn2]=(g.variables[members[k4][q4][0]][cn2]||0)+wts2[m4]*members[k4][q4][1];
+for(var q5=0;q5<members[m4].length;q5++)g.variables[members[m4][q5][0]][cn2]=(g.variables[members[m4][q5][0]][cn2]||0)-wts2[k4]*members[m4][q5][1]}}
+var c=v.Solve(g),l=0;
+'result'in c&&(l=c.result,delete c.result),'feasible'in c&&(c.feasible||alert('线性规划无解,请检查来源配方设定是否可能满足需求'),delete c.feasible),'bounded'in c&&(c.bounded||alert('线性规划目标函数无界,请检查配方执行成本是否合理'),delete c.bounded);
+this.ms_results={};
+var u={};
+for(var x in g.constraints)x.slice(0,1)=='i'&&(u[x]=-1*g.constraints[x].min);
+for(var vn in c)for(var key in g.variables[vn])key!='cost'&&key.slice(0,1)=='i'&&(u[key]+=g.variables[vn][key]*c[vn]);
+for(var key in u)u[key]>1e-8&&(n[key.slice(1)]=u[key]);
+for(var x in e)t[x]=0;
+for(var vn in c){
+var item=vn,nd=i[vn],amount=c[vn];
+if(h[vn]){item=h[vn].item,nd=h[vn].node,(this.ms_results[item]=this.ms_results[item]||[]).push({choice:h[vn].choice,recipe:h[vn].recipe,amount:amount,node:nd})}
+t[item]=Number(t[item]||0)+amount;
+if(!nd)continue;
+for(var x in nd.原料)if(!(x in e)){x in t?t[x]=Number(t[x])+amount*nd.原料[x]:t[x]=amount*nd.原料[x];
+for(var nn in r[x].原料)nn in e||(nn in t?t[nn]=Number(t[nn])+amount*nd.原料[x]*r[x].原料[nn]:t[nn]=amount*nd.原料[x]*r[x].原料[nn])}}
+return l}
